@@ -1,3 +1,8 @@
+"""Gradio demo for ViT-ISR-Tiny, a 786K-parameter Vision Transformer for ×4 image super-resolution (LSDIR).
+
+Pipeline: 2×2 patch embedding -> 6 pre-norm transformer blocks -> reshape to a grid -> 3 PixelShuffle ×2 stages.
+The checkpoint is read from `sr_best.pt` if present, otherwise downloaded from the Hugging Face Hub.
+"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
