@@ -29,7 +29,7 @@ The pipeline: patch embed → transformer blocks → reshape → PixelShuffle up
 | Transformer blocks | 6 (pre-norm, residual) |
 | Attention heads | 4 |
 | MLP hidden dim | 256 |
-| Upsampling | 3× PixelShuffle ×2 (×8 total) |
+| Upsampling | 3× PixelShuffle ×2 (×8 from the token grid; with patch size 2 the net scale is ×4) |
 | Parameters | ~786K · ~3 MB (fp32) |
 
 **Why pre-norm:** LayerNorm before each sub-layer keeps the residual path clean, stabilizing training in deep stacks.
