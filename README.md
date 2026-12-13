@@ -83,6 +83,12 @@ model.eval()
 | `config.json` / `training_config.json` | Architecture and training settings |
 | `samples/` | Low-resolution example inputs |
 
+## Sample inputs
+
+| 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| ![1](samples/1.png) | ![2](samples/2.png) | ![3](samples/3.png) | ![4](samples/4.png) | ![5](samples/5.png) |
+
 ## Run the demo locally
 
 ```bash
