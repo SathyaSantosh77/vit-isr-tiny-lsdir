@@ -1,0 +1,20 @@
+{
+  "model": "ImageSRTransformer",
+  "in_channels": 3,
+  "img_size": 64,
+  "patch_size": 2,
+  "embed_dim": 64,
+  "num_heads": 4,
+  "depth": 6,
+  "mlp_hidden_dim": 256,
+  "upsampling": "3x PixelShuffle(2)",
+  "scale": 4,
+  "input_size": [
+    64,
+    64
+  ],
+  "output_size": [
+    256,
+    256
+  ]
+}
