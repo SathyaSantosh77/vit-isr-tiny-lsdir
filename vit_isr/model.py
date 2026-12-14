@@ -108,6 +108,15 @@ class ImageSRTransformer(nn.Module):
         )
 
     
+    @classmethod
+    def from_config(cls, path="config.json"):
+        """Build the network from the architecture settings in config.json."""
+        import json
+        with open(path, encoding="utf-8") as f:
+            c = json.load(f)
+        return cls(embed_dim=c["embed_dim"], num_heads=c["num_heads"], depth=c["depth"],
+                   patch_size=c["patch_size"], img_size=c["img_size"])
+
     def forward(self, x):
         x = self.patch_embed(x)
         for block in self.blocks:
