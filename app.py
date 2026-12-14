@@ -3,20 +3,12 @@
 Pipeline: 2×2 patch embedding -> 6 pre-norm transformer blocks -> reshape to a grid -> 3 PixelShuffle ×2 stages.
 The checkpoint is read from `sr_best.pt` if present, otherwise downloaded from the Hugging Face Hub.
 """
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
-import torchvision.transforms.functional as TF
-from PIL import Image
-import math
+
 import gradio as gr
-import os
+import torch
 
 from vit_isr.inference import load_model
 from vit_isr.upscale import upscale_image
-
-
-
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model = load_model(device=device)
