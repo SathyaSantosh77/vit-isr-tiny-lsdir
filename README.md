@@ -96,6 +96,13 @@ pip install -r requirements.txt
 python app.py
 ```
 
+Or with Docker:
+
+```bash
+docker build -t vit-isr-tiny .
+docker run -p 7860:7860 vit-isr-tiny
+```
+
 Upscale a file from the command line:
 
 ```bash
