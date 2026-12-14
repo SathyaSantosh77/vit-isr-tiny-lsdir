@@ -96,5 +96,11 @@ pip install -r requirements.txt
 python app.py
 ```
 
+Upscale a file from the command line:
+
+```bash
+python upscale.py photo.png photo_x4.png
+```
+
 The checkpoint (`sr_best.pt`) is downloaded from the
 [Hugging Face model repo](https://huggingface.co/Sathya77/ViT-ISR-Tiny-LSDIR) on first start.
