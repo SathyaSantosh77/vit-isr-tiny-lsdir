@@ -1,0 +1,13 @@
+{
+  "dataset": "LSDIR",
+  "train_images": 76716,
+  "test_images": 4263,
+  "degradation": "bicubic x4 downscaling",
+  "optimizer": "AdamW",
+  "learning_rate": 0.0002,
+  "loss": "L1",
+  "mixed_precision": "fp16 AMP",
+  "batch_size": 16,
+  "hardware": "RTX 4060 Laptop (8 GB)",
+  "test_psnr_db": 23.3
+}
