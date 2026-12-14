@@ -12,22 +12,14 @@ import math
 import gradio as gr
 import os
 
-from vit_isr.model import ImageSRTransformer
+from vit_isr.inference import load_model
 from vit_isr.upscale import upscale_image
 
 
 
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
-model = ImageSRTransformer().to(device)
-WEIGHTS = "sr_best.pt"
-if not os.path.exists(WEIGHTS):
-    # the checkpoint lives on Hugging Face, not in git
-    from huggingface_hub import hf_hub_download
-    WEIGHTS = hf_hub_download("Sathya77/ViT-ISR-Tiny-LSDIR", WEIGHTS)
-checkpoint = torch.load(WEIGHTS, map_location=device)
-model.load_state_dict(checkpoint["model_state_dict"])
-model.eval()
+model = load_model(device=device)
 
 
 def upscale(pil_img, tile=64, scale=4):
