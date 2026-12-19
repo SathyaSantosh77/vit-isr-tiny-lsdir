@@ -13,7 +13,8 @@ def load_model(path: str = WEIGHTS, device: str = "cpu") -> ImageSRTransformer:
     if not os.path.exists(path):
         from huggingface_hub import hf_hub_download
         path = hf_hub_download(HUB_REPO, WEIGHTS)
-    checkpoint = torch.load(path, map_location=device)
+    # weights_only: never run code hidden in a downloaded file
+    checkpoint = torch.load(path, map_location=device, weights_only=True)
     model = ImageSRTransformer().to(device)
     model.load_state_dict(checkpoint["model_state_dict"])
     return model.eval()
