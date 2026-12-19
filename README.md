@@ -59,18 +59,14 @@ The pipeline: patch embed → transformer blocks → reshape → PixelShuffle up
 ## Usage
 
 ```python
-from huggingface_hub import hf_hub_download
-import torch
+from PIL import Image
 
-weights_path = hf_hub_download("Sathya77/ViT-ISR-Tiny-LSDIR", "sr_best.pt")
-checkpoint = torch.load(weights_path, map_location="cpu")
+from vit_isr.inference import load_model
+from vit_isr.upscale import upscale_image
 
-model = ImageSRTransformer()   # defined in app.py
-model.load_state_dict(checkpoint["model_state_dict"])
-model.eval()
+model = load_model()                                   # downloads sr_best.pt on first use
+upscale_image(model, Image.open("photo.png")).save("photo_x4.png")
 ```
-
----
 
 ---
 
@@ -80,6 +76,9 @@ model.eval()
 |---|---|
 | `ISR_Transformer.ipynb` | Model, data pipeline (LSDIR), training and evaluation |
 | `app.py` | Gradio demo (the same app as the live Space) |
+| `upscale.py` | Upscale an image file of any size |
+| `evaluate.py` | PSNR and SSIM on a folder of images, next to bicubic |
+| `vit_isr/` | Model, checkpoint loading, tiling and metrics, with tests in `tests/` |
 | `config.json` / `training_config.json` | Architecture and training settings |
 | `samples/` | Low-resolution example inputs |
 
