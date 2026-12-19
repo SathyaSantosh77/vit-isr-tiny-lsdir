@@ -54,6 +54,19 @@ The pipeline: patch embed → transformer blocks → reshape → PixelShuffle up
 
 **Test PSNR: 23.30 dB** — evaluated on the held-out test split (never seen during training or checkpoint selection).
 
+### Compared with bicubic
+
+`python evaluate.py path/to/images/` shrinks each image ×4, upscales it back and compares whole images in RGB. On the
+100 DIV2K validation pictures in their ×4-reduced version (about 510 pixels wide):
+
+| Method | PSNR | SSIM |
+|---|---|---|
+| **ViT-ISR-Tiny** | **24.27 dB** | **0.7961** |
+| Bicubic | 23.64 dB | 0.7624 |
+
+Per-image scores are in [results/div2k_valid_x4.csv](results/div2k_valid_x4.csv). These pictures are smaller and more
+detailed than the full-size DIV2K images, so do not compare these numbers with published full-size results.
+
 ---
 
 ## Usage
