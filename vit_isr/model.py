@@ -87,6 +87,8 @@ class TransformerBlock(nn.Module):
 class ImageSRTransformer(nn.Module):
     def __init__(self, embed_dim = 64, num_heads = 4, depth = 6, patch_size = 2, img_size = 64):
         super().__init__()
+        if patch_size != 2:
+            raise ValueError("patch_size must be 2: the head enlarges the token grid ×8, which is ×4 only then")
         self.embed_dim = embed_dim
         self.num_heads = num_heads
         self.depth = depth

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 import torch
 
 from vit_isr.model import ImageSRTransformer
@@ -21,3 +22,8 @@ def test_parameter_count_is_about_786k():
 def test_config_json_builds_the_same_network():
     a, b = ImageSRTransformer(), ImageSRTransformer.from_config(CONFIG)
     assert [t.shape for t in a.state_dict().values()] == [t.shape for t in b.state_dict().values()]
+
+
+def test_a_patch_size_the_head_cannot_undo_is_refused():
+    with pytest.raises(ValueError, match="patch_size must be 2"):
+        ImageSRTransformer(patch_size=4)
